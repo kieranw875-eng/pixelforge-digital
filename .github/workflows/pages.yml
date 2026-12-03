@@ -1,15 +1,19 @@
 name: Deploy PixelForge Digital
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   deploy:
     environment:
@@ -19,14 +23,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Prepare dashboard from existing package
+      - name: Prepare dashboard
         run: |
-          mkdir -p extracted dist
-          unzip -q PixelForge_Digital_v1.zip -d extracted
-          cp -R extracted/pixelforge-digital/. dist/
-          test -f dist/index.html
-          test -f dist/app.js
-          test -f dist/styles.css
+          mkdir -p dist
+          cp index.html dist/index.html
+          test -s dist/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
