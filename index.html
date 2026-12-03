@@ -1,1 +1,473 @@
-&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;meta name="theme-color" content="#090d1d"&gt;&lt;title&gt;PixelForge Digital&lt;/title&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 80% 10%,#30215c,#090d1d 55%);color:#f5f6ff;font:16px system-ui}.card{max-width:760px;margin:24px;padding:clamp(24px,6vw,56px);border:1px solid #344366;border-radius:22px;background:#141e37eF;box-shadow:0 20px 80px #0008}.tag{color:#83b5ff;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem}h1{font-size:clamp(2.5rem,9vw,5rem);line-height:1;margin:18px 0}h1 span{background:linear-gradient(90deg,#54a5ff,#bf74ff);color:transparent;background-clip:text}.lead{font-size:1.2rem;line-height:1.65;color:#d5def5}.muted{color:#aab7d6;line-height:1.7}.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:28px 0}.service{padding:16px;border:1px solid #344366;border-radius:12px;background:#0d152b}.service b{display:block;margin-bottom:7px}.cta{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(100deg,#347fe9,#a04ed5);color:white;text-decoration:none;font-weight:700}.foot{margin-top:28px;font-size:.85rem;color:#94a4c8}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main class="card"&gt;&lt;div class="tag"&gt;Websites • Digital services • Small business growth&lt;/div&gt;&lt;h1&gt;PIXEL&lt;span&gt;FORGE&lt;/span&gt;&lt;br&gt;DIGITAL&lt;/h1&gt;&lt;p class="lead"&gt;Modern websites and practical digital support to help small businesses look their best online.&lt;/p&gt;&lt;div class="services"&gt;&lt;div class="service"&gt;&lt;b&gt;Website design&lt;/b&gt;&lt;span class="muted"&gt;Clean, responsive websites for local businesses.&lt;/span&gt;&lt;/div&gt;&lt;div class="service"&gt;&lt;b&gt;Website refresh&lt;/b&gt;&lt;span class="muted"&gt;Give an existing website a clearer, modern feel.&lt;/span&gt;&lt;/div&gt;&lt;div class="service"&gt;&lt;b&gt;Ongoing support&lt;/b&gt;&lt;span class="muted"&gt;Practical updates and maintenance.&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;a class="cta" href="https://github.com/kieranw875-eng/pixelforge-digital"&gt;View project on GitHub&lt;/a&gt;&lt;p class="muted"&gt;PixelForge Digital is getting ready to welcome its first clients. Service scope and pricing are confirmed individually before work begins.&lt;/p&gt;&lt;div class="foot"&gt;© 2026 PixelForge Digital&lt;/div&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;PixelForge Digital — Command Centre&lt;/title&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"&gt;&lt;/script&gt;
+&lt;style&gt;
+:root{--bg:#090d1d;--bg2:#111832;--bg3:#162040;--border:#1e3058;--text:#c8d3ef;--text2:#8896b8;--accent:#4a7cff;--accent2:#7b5cff;--success:#22c55e;--warn:#f59e0b;--danger:#ef4444;--card:#121c36}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+button{cursor:pointer;font:inherit}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:16px 0;display:flex;flex-direction:column}
+.sidebar h2{padding:0 16px 16px;font-size:16px;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sidebar nav a{display:flex;align-items:center;gap:10px;padding:10px 16px;color:var(--text);font-size:13px;transition:.15s}
+.sidebar nav a:hover,.sidebar nav a.active{background:var(--bg3);color:#fff}
+.sidebar nav a .icon{width:20px;text-align:center;flex-shrink:0}
+.main{padding:20px 28px;overflow-y:auto}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h3{font-size:15px;margin-bottom:12px;color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.stat .num{font-size:28px;font-weight:700;color:var(--accent)}
+.stat .lbl{font-size:12px;color:var(--text2);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;border-bottom:2px solid var(--border);color:var(--text2);font-weight:600;font-size:12px;text-transform:uppercase}
+td{padding:10px 12px;border-bottom:1px solid var(--border)}
+tr:hover td{background:var(--bg3)}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;transition:.15s}
+.btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-sm{padding:4px 10px;font-size:12px;border-radius:6px}
+.btn-danger{border-color:var(--danger);color:var(--danger)}.btn-danger:hover{background:var(--danger);color:#fff}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-weight:600}
+.btn-primary:hover{opacity:.9}
+input,textarea,select{background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font:inherit;width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px #4a7cff44}
+label{display:block;font-size:12px;color:var(--text2);margin-bottom:4px}
+.form-group{margin-bottom:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-overlay{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:100}
+.modal-overlay.open{display:grid}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;width:90%;max-width:480px;max-height:85vh;overflow-y:auto}
+.modal h3{margin-bottom:16px;color:#fff}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.cloud-status{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:12px}
+.cloud-status.synced{background:#22c55e22;color:var(--success)}
+.cloud-status.syncing{background:#f59e0b22;color:var(--warn)}
+.cloud-status.offline{background:#ef444422;color:var(--danger)}
+.cloud-actions{display:flex;gap:8px;flex-wrap:wrap}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.user-badge{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.prompt-box{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:12px;line-height:1.6;position:relative;margin-bottom:8px}
+.prompt-box code{display:block;white-space:pre-wrap;word-break:break-all}
+.copy-btn{position:absolute;top:8px;right:8px;font-size:11px}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.badge-approved{background:#22c55e33;color:var(--success)}
+.badge-pending{background:#f59e0b33;color:var(--warn)}
+.badge-rejected{background:#ef444433;color:var(--danger)}
+@media(max-width:768px){.layout{grid-template-columns:1fr}.sidebar{display:none}.main{padding:12px}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.pulsing{animation:pulse 1.5s infinite}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;div class="layout"&gt;
+  &lt;div class="sidebar"&gt;
+    &lt;h2&gt;⚡ PixelForge&lt;/h2&gt;
+    &lt;nav&gt;
+      &lt;a class="active" href="#" data-page="overview"&gt;&lt;span class="icon"&gt;📊&lt;/span&gt;Overview&lt;/a&gt;
+      &lt;a href="#" data-page="departments"&gt;&lt;span class="icon"&gt;🤖&lt;/span&gt;AI Departments&lt;/a&gt;
+      &lt;a href="#" data-page="customers"&gt;&lt;span class="icon"&gt;👥&lt;/span&gt;Customers&lt;/a&gt;
+      &lt;a href="#" data-page="projects"&gt;&lt;span class="icon"&gt;📁&lt;/span&gt;Projects &amp;amp; Orders&lt;/a&gt;
+      &lt;a href="#" data-page="approvals"&gt;&lt;span class="icon"&gt;✅&lt;/span&gt;Approval Centre&lt;/a&gt;
+      &lt;a href="#" data-page="services"&gt;&lt;span class="icon"&gt;🛠️&lt;/span&gt;Services&lt;/a&gt;
+      &lt;a href="#" data-page="settings"&gt;&lt;span class="icon"&gt;⚙️&lt;/span&gt;Settings &amp;amp; Backup&lt;/a&gt;
+      &lt;hr style="margin:12px 0;border-color:var(--border)"&gt;
+      &lt;a href="#" data-page="cloud"&gt;&lt;span class="icon"&gt;☁️&lt;/span&gt;Cloud &amp;amp; Sync&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class="main"&gt;
+    &lt;div class="page active" id="page-overview"&gt;
+      &lt;h2 style="margin-bottom:16px;color:#fff"&gt;Dashboard Overview&lt;/h2&gt;
+      &lt;div class="grid3"&gt;
+        &lt;div class="stat"&gt;&lt;div class="num" id="stat-customers"&gt;0&lt;/div&gt;&lt;div class="lbl"&gt;Customers&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="stat"&gt;&lt;div class="num" id="stat-projects"&gt;0&lt;/div&gt;&lt;div class="lbl"&gt;Active Projects&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="stat"&gt;&lt;div class="num" id="stat-pending"&gt;0&lt;/div&gt;&lt;div class="lbl"&gt;Pending Approvals&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="card"&gt;&lt;h3&gt;Welcome&lt;/h3&gt;&lt;p style="color:var(--text2);font-size:13px"&gt;PixelForge Digital Command Centre. Data stored locally. Use Cloud &amp;amp; Sync to backup to Supabase.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page" id="page-departments"&gt;
+      &lt;h2 style="margin-bottom:16px;color:#fff"&gt;AI Departments&lt;/h2&gt;
+      &lt;div id="departments-list"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page" id="page-customers"&gt;
+      &lt;div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"&gt;
+        &lt;h2 style="color:#fff"&gt;Customers&lt;/h2&gt;
+        &lt;button class="btn btn-primary" onclick="openModal('customer-modal')"&gt;+ Add Customer&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="card"&gt;
+        &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Phone&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id="customers-tbody"&gt;&lt;/tbody&gt;&lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page" id="page-projects"&gt;
+      &lt;div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"&gt;
+        &lt;h2 style="color:#fff"&gt;Projects &amp;amp; Orders&lt;/h2&gt;
+        &lt;button class="btn btn-primary" onclick="openModal('project-modal')"&gt;+ Add Project&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="card"&gt;
+        &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Title&lt;/th&gt;&lt;th&gt;Customer&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Amount&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id="projects-tbody"&gt;&lt;/tbody&gt;&lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page" id="page-approvals"&gt;
+      &lt;div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"&gt;
+        &lt;h2 style="color:#fff"&gt;Approval Centre&lt;/h2&gt;
+        &lt;button class="btn btn-primary" onclick="openModal('approval-modal')"&gt;+ Add Approval&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="card"&gt;
+        &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id="approvals-tbody"&gt;&lt;/tbody&gt;&lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page" id="page-services"&gt;
+      &lt;div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"&gt;
+        &lt;h2 style="color:#fff"&gt;Services&lt;/h2&gt;
+        &lt;button class="btn btn-primary" onclick="openModal('service-modal')"&gt;+ Add Service&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="card"&gt;
+        &lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id="services-tbody"&gt;&lt;/tbody&gt;&lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page" id="page-settings"&gt;
+      &lt;h2 style="margin-bottom:16px;color:#fff"&gt;Settings &amp;amp; Backup&lt;/h2&gt;
+      &lt;div class="card"&gt;
+        &lt;h3&gt;Local Data Export / Import&lt;/h3&gt;
+        &lt;p style="color:var(--text2);font-size:13px;margin-bottom:12px"&gt;Export all dashboard data as JSON or import previously exported data.&lt;/p&gt;
+        &lt;div style="display:flex;gap:8px;margin-bottom:12px"&gt;
+          &lt;button class="btn btn-primary" onclick="exportData()"&gt;📥 Export JSON&lt;/button&gt;
+          &lt;label class="btn" style="cursor:pointer"&gt;📤 Import JSON &lt;input type="file" accept=".json" onchange="importData(event)" style="display:none"&gt;&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;div class="form-group"&gt;&lt;label&gt;Data Preview&lt;/label&gt;&lt;textarea id="data-preview" rows="6" readonly style="font-family:monospace;font-size:11px"&gt;&lt;/textarea&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="page" id="page-cloud"&gt;
+      &lt;h2 style="margin-bottom:16px;color:#fff"&gt;Cloud &amp;amp; Sync&lt;/h2&gt;
+      &lt;div id="cloud-signed-out"&gt;
+        &lt;div class="card"&gt;
+          &lt;h3&gt;Sign Up&lt;/h3&gt;
+          &lt;div class="form-group"&gt;&lt;label&gt;Email&lt;/label&gt;&lt;input id="signup-email" type="email" placeholder="your@email.com"&gt;&lt;/div&gt;
+          &lt;div class="form-group"&gt;&lt;label&gt;Password&lt;/label&gt;&lt;input id="signup-password" type="password" placeholder="Min 6 characters"&gt;&lt;/div&gt;
+          &lt;button class="btn btn-primary" onclick="doSignUp()"&gt;Create Account&lt;/button&gt;
+          &lt;p style="color:var(--text2);font-size:11px;margin-top:8px"&gt;Min 6 characters. Password stored securely via Supabase Auth.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="card" style="margin-top:12px"&gt;
+          &lt;h3&gt;Sign In&lt;/h3&gt;
+          &lt;div class="form-group"&gt;&lt;label&gt;Email&lt;/label&gt;&lt;input id="signin-email" type="email" placeholder="your@email.com"&gt;&lt;/div&gt;
+          &lt;div class="form-group"&gt;&lt;label&gt;Password&lt;/label&gt;&lt;input id="signin-password" type="password" placeholder="Your password"&gt;&lt;/div&gt;
+          &lt;button class="btn btn-primary" onclick="doSignIn()"&gt;Sign In&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="card" style="margin-top:12px"&gt;
+          &lt;h3&gt;How Cloud Sync Works&lt;/h3&gt;
+          &lt;p style="color:var(--text2);font-size:12px;line-height:1.7"&gt;Cloud data is stored per-account in Supabase workspace_data. Each account has its own row identified by user_id. On sign-in, your cloud data is loaded (if absent, current local data is uploaded). Changes are saved locally, then debounced and synced to cloud. Cloud data is NOT shared between accounts.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id="cloud-signed-in" style="display:none"&gt;
+        &lt;div class="user-badge"&gt;
+          &lt;div class="avatar" id="user-avatar"&gt;?&lt;/div&gt;
+          &lt;div&gt;
+            &lt;div style="font-weight:600;color:#fff" id="user-email"&gt;user@example.com&lt;/div&gt;
+            &lt;div style="font-size:11px;color:var(--text2)"&gt;Supabase Auth User&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;button class="btn btn-sm" onclick="doSignOut()"&gt;Sign Out&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id="cloud-status-bar" class="cloud-status offline"&gt;&lt;span id="cloud-status-icon"&gt;●&lt;/span&gt;&lt;span id="cloud-status-text"&gt;Offline&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="cloud-actions" style="margin-bottom:16px"&gt;
+          &lt;button class="btn btn-primary" onclick="doSync()"&gt;⬆️ Sync Now&lt;/button&gt;
+          &lt;button class="btn" onclick="doDownloadSync()"&gt;⬇️ Download Sync Data&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;h3&gt;Sync Status&lt;/h3&gt;
+          &lt;p style="color:var(--text2);font-size:12px;line-height:1.7" id="sync-explain"&gt;Cloud data is per-account. Your data is in Supabase workspace_data table. Each authenticated user has exactly one row. On sign-in, cloud data is loaded automatically. Changes are debounced and synced every 5 seconds. Click "Sync Now" for immediate sync.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;h3&gt;Auto-Sync Status&lt;/h3&gt;
+          &lt;p style="color:var(--text2);font-size:12px"&gt;Status: &lt;span id="auto-sync-status"&gt;Inactive&lt;/span&gt;&lt;/p&gt;
+          &lt;p style="color:var(--text2);font-size:11px;margin-top:4px"&gt;When signed in, changes auto-sync every 5 seconds with debounce. Only one upsert per 5s window.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- MODALS --&gt;
+&lt;div class="modal-overlay" id="customer-modal"&gt;
+  &lt;div class="modal"&gt;
+    &lt;h3&gt;Customer&lt;/h3&gt;
+    &lt;input id="cust-name" placeholder="Name" style="margin-bottom:8px"&gt;
+    &lt;input id="cust-email" placeholder="Email" style="margin-bottom:8px"&gt;
+    &lt;input id="cust-phone" placeholder="Phone" style="margin-bottom:8px"&gt;
+    &lt;div class="modal-actions"&gt;
+      &lt;button class="btn" onclick="closeModal('customer-modal')"&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn-primary" onclick="saveCustomer()"&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="modal-overlay" id="project-modal"&gt;
+  &lt;div class="modal"&gt;
+    &lt;h3&gt;Project / Order&lt;/h3&gt;
+    &lt;input id="proj-title" placeholder="Title" style="margin-bottom:8px"&gt;
+    &lt;input id="proj-customer" placeholder="Customer" style="margin-bottom:8px"&gt;
+    &lt;input id="proj-status" placeholder="Status" style="margin-bottom:8px"&gt;
+    &lt;input id="proj-amount" placeholder="Amount" style="margin-bottom:8px"&gt;
+    &lt;div class="modal-actions"&gt;
+      &lt;button class="btn" onclick="closeModal('project-modal')"&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn-primary" onclick="saveProject()"&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="modal-overlay" id="approval-modal"&gt;
+  &lt;div class="modal"&gt;
+    &lt;h3&gt;Approval&lt;/h3&gt;
+    &lt;input id="appr-item" placeholder="Item" style="margin-bottom:8px"&gt;
+    &lt;input id="appr-type" placeholder="Type" style="margin-bottom:8px"&gt;
+    &lt;select id="appr-status" style="margin-bottom:8px"&gt;&lt;option&gt;Pending&lt;/option&gt;&lt;option&gt;Approved&lt;/option&gt;&lt;option&gt;Rejected&lt;/option&gt;&lt;/select&gt;
+    &lt;div class="modal-actions"&gt;
+      &lt;button class="btn" onclick="closeModal('approval-modal')"&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn-primary" onclick="saveApproval()"&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="modal-overlay" id="service-modal"&gt;
+  &lt;div class="modal"&gt;
+    &lt;h3&gt;Service&lt;/h3&gt;
+    &lt;input id="svc-name" placeholder="Name" style="margin-bottom:8px"&gt;
+    &lt;input id="svc-desc" placeholder="Description" style="margin-bottom:8px"&gt;
+    &lt;input id="svc-price" placeholder="Price" style="margin-bottom:8px"&gt;
+    &lt;div class="modal-actions"&gt;
+      &lt;button class="btn" onclick="closeModal('service-modal')"&gt;Cancel&lt;/button&gt;
+      &lt;button class="btn btn-primary" onclick="saveService()"&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// ====== DATA STORE ======
+const STORE_KEY = 'pixelforge_data';
+function loadData(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{departments:[],customers:[],projects:[],approvals:[],services:[]}}catch(e){return{departments:[],customers:[],projects:[],approvals:[],services:[]}}}
+function saveData(d){localStorage.setItem(STORE_KEY,JSON.stringify(d));updateStats();renderAll();showPreview()}
+
+let APP = loadData();
+
+const DEPTS = [
+  {name:'Content',prompt:'Write a SEO-optimised blog post about {{topic}} for a local UK business. Keep it under 800 words, friendly tone, include 3 keyword suggestions.'},
+  {name:'Design',prompt:'Generate a creative brief for a website redesign for {{business}}. Include colour palette suggestions, typography recommendations, and 5 key pages to prioritise.'},
+  {name:'Marketing',prompt:'Create a 30-day social media content plan for {{business}} targeting {{audience}}. Include platform recommendations and post frequency.'},
+  {name:'Support',prompt:'Draft a professional customer support email template for {{scenario}}. Keep it empathetic, solution-focused, and under 150 words.'}
+];
+
+// ====== NAVIGATION ======
+document.querySelectorAll('.sidebar nav a[data-page]').forEach(a=&gt;{
+  a.addEventListener('click',e=&gt;{
+    e.preventDefault();
+    document.querySelectorAll('.sidebar nav a').forEach(n=&gt;n.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('.page').forEach(p=&gt;p.classList.remove('active'));
+    const pg = document.getElementById('page-'+a.dataset.page);
+    if(pg)pg.classList.add('active');
+  });
+});
+
+// ====== RENDER ======
+function renderAll(){
+  // Departments
+  const dl = document.getElementById('departments-list');
+  if(dl) dl.innerHTML = DEPTS.map((d,i)=&gt;`
+    &lt;div class="prompt-box"&gt;
+      &lt;strong&gt;${d.name}&lt;/strong&gt;
+      &lt;code&gt;${d.prompt}&lt;/code&gt;
+      &lt;button class="btn btn-sm copy-btn" onclick="copyPrompt(${i})"&gt;📋 Copy&lt;/button&gt;
+    &lt;/div&gt;
+  `).join('');
+
+  // Customers
+  const ct = document.getElementById('customers-tbody');
+  if(ct) ct.innerHTML = APP.customers.map((c,i)=&gt;&lt;tr&gt;&lt;td&gt;${c.name}&lt;/td&gt;&lt;td&gt;${c.email||'—'}&lt;/td&gt;&lt;td&gt;${c.phone||'—'}&lt;/td&gt;&lt;td&gt;&lt;button class="btn btn-sm btn-danger" onclick="deleteItem('customers',${i})"&gt;Delete&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;).join('')||'&lt;tr&gt;&lt;td colspan="4" style="color:var(--text2)"&gt;No customers yet&lt;/td&gt;&lt;/tr&gt;';
+
+  // Projects
+  const pt = document.getElementById('projects-tbody');
+  if(pt) pt.innerHTML = APP.projects.map((p,i)=&gt;&lt;tr&gt;&lt;td&gt;${p.title}&lt;/td&gt;&lt;td&gt;${p.customer||'—'}&lt;/td&gt;&lt;td&gt;${p.status||'—'}&lt;/td&gt;&lt;td&gt;${p.amount||'—'}&lt;/td&gt;&lt;td&gt;&lt;button class="btn btn-sm btn-danger" onclick="deleteItem('projects',${i})"&gt;Delete&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;).join('')||'&lt;tr&gt;&lt;td colspan="5" style="color:var(--text2)"&gt;No projects yet&lt;/td&gt;&lt;/tr&gt;';
+
+  // Approvals
+  const at = document.getElementById('approvals-tbody');
+  if(at) at.innerHTML = APP.approvals.map((a,i)=&gt;`&lt;tr&gt;&lt;td&gt;${a.item}&lt;/td&gt;&lt;td&gt;${a.type||'—'}&lt;/td&gt;&lt;td&gt;&lt;span class="badge badge-${a.status.toLowerCase()}"&gt;${a.status}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;button class="btn btn-sm btn-danger" onclick="deleteItem('approvals',${i})"&gt;Delete&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join('')||'&lt;tr&gt;&lt;td colspan="4" style="color:var(--text2)"&gt;No approvals yet&lt;/td&gt;&lt;/tr&gt;';
+
+  // Services
+  const st = document.getElementById('services-tbody');
+  if(st) st.innerHTML = APP.services.map((s,i)=&gt;&lt;tr&gt;&lt;td&gt;${s.name}&lt;/td&gt;&lt;td&gt;${s.desc||'—'}&lt;/td&gt;&lt;td&gt;${s.price||'—'}&lt;/td&gt;&lt;td&gt;&lt;button class="btn btn-sm btn-danger" onclick="deleteItem('services',${i})"&gt;Delete&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;).join('')||'&lt;tr&gt;&lt;td colspan="4" style="color:var(--text2)"&gt;No services yet&lt;/td&gt;&lt;/tr&gt;';
+}
+
+function updateStats(){
+  const sc=document.getElementById('stat-customers');if(sc)sc.textContent=APP.customers.length;
+  const sp=document.getElementById('stat-projects');if(sp)sp.textContent=APP.projects.length;
+  const sa=document.getElementById('stat-pending');if(sa)sa.textContent=APP.approvals.filter(a=&gt;a.status==='Pending').length;
+}
+
+function showPreview(){
+  const p=document.getElementById('data-preview');if(p)p.value=JSON.stringify(APP,null,2);
+}
+
+// ====== MODALS ======
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(m=&gt;m.addEventListener('click',e=&gt;{if(e.target===m)m.classList.remove('open')}));
+
+// ====== CRUD ======
+function saveCustomer(){
+  const n=document.getElementById('cust-name').value,e=document.getElementById('cust-email').value,p=document.getElementById('cust-phone').value;
+  if(!n)return alert('Name required');
+  APP.customers.push({name:n,email:e,phone:p});saveData(APP);closeModal('customer-modal');
+  document.getElementById('cust-name').value='';document.getElementById('cust-email').value='';document.getElementById('cust-phone').value='';
+}
+function saveProject(){
+  const t=document.getElementById('proj-title').value,c=document.getElementById('proj-customer').value,s=document.getElementById('proj-status').value,a=document.getElementById('proj-amount').value;
+  if(!t)return alert('Title required');
+  APP.projects.push({title:t,customer:c,status:s,amount:a});saveData(APP);closeModal('project-modal');
+  document.getElementById('proj-title').value='';document.getElementById('proj-customer').value='';document.getElementById('proj-status').value='';document.getElementById('proj-amount').value='';
+}
+function saveApproval(){
+  const i=document.getElementById('appr-item').value,t=document.getElementById('appr-type').value,s=document.getElementById('appr-status').value;
+  if(!i)return alert('Item required');
+  APP.approvals.push({item:i,type:t,status:s});saveData(APP);closeModal('approval-modal');
+  document.getElementById('appr-item').value='';document.getElementById('appr-type').value='';
+}
+function saveService(){
+  const n=document.getElementById('svc-name').value,d=document.getElementById('svc-desc').value,p=document.getElementById('svc-price').value;
+  if(!n)return alert('Name required');
+  APP.services.push({name:n,desc:d,price:p});saveData(APP);closeModal('service-modal');
+  document.getElementById('svc-name').value='';document.getElementById('svc-desc').value='';document.getElementById('svc-price').value='';
+}
+function deleteItem(key,idx){if(confirm('Delete?')){APP[key].splice(idx,1);saveData(APP)}}
+function copyPrompt(i){navigator.clipboard.writeText(DEPTS[i].prompt).then(()=&gt;alert('Copied!'))}
+
+// ====== EXPORT / IMPORT ======
+function exportData(){
+  const blob=new Blob([JSON.stringify(APP,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pixelforge_backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importData(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=&gt;{try{const d=JSON.parse(e.target.result);if(d.customers&amp;&amp;d.projects&amp;&amp;d.services){APP=d;saveData(APP);alert('Imported successfully!')}}catch(err){alert('Invalid file')}};r.readAsText(f);
+}
+
+// ====== SUPABASE CLOUD SYNC ======
+const SUPABASE_URL='https://bcuvnsjmyeuzanztbltt.supabase.co';
+const SUPABASE_KEY='sb_publishable_LIPh5r10jnPIB--1gLCJwg_DxG42SxE';
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+let syncTimer=null;
+
+function setCloudStatus(status,text){
+  const bar=document.getElementById('cloud-status-bar');
+  if(!bar)return;
+  bar.className='cloud-status '+status;
+  document.getElementById('cloud-status-text').textContent=text;
+}
+
+async function syncToCloud(){
+  if(!currentUser)return;
+  setCloudStatus('syncing','Syncing...');
+  try{
+    await supabase.from('workspace_data').upsert({user_id:currentUser.id,data:APP},{onConflict:'user_id'});
+    setCloudStatus('synced','Synced');
+  }catch(err){setCloudStatus('offline','Sync failed: '+err.message)}
+}
+
+function startAutoSync(){
+  if(syncTimer)clearInterval(syncTimer);
+  syncToCloud();
+  syncTimer=setInterval(syncToCloud,5000);
+  document.getElementById('auto-sync-status').textContent='Active (5s interval)';
+}
+
+async function loadFromCloud(){
+  setCloudStatus('syncing','Loading from cloud...');
+  try{
+    const {data,row}=await supabase.from('workspace_data').select('data').eq('user_id',currentUser.id).single();
+    if(row&amp;&amp;row.data&amp;&amp;(row.data.customers||row.data.projects)){
+      APP=row.data;saveData(APP);
+      setCloudStatus('synced','Cloud data loaded');
+    }else{
+      await syncToCloud();
+      setCloudStatus('synced','No cloud data — local data uploaded');
+    }
+  }catch(err){setCloudStatus('offline','Load failed: '+err.message)}
+}
+
+async function doSignUp(){
+  const email=document.getElementById('signup-email').value,password=document.getElementById('signup-password').value;
+  if(!email||!password)return alert('Fill email and password');
+  if(password.length&amp;lt;6)return alert('Password min 6 characters');
+  try{
+    const {data,error}=await supabase.auth.signUp({email,password});
+    if(error)throw error;
+    currentUser=data.user;
+    showSignedIn();
+    await loadFromCloud();
+  }catch(err){alert('Sign up error: '+err.message)}
+}
+
+async function doSignIn(){
+  const email=document.getElementById('signin-email').value,password=document.getElementById('signin-password').value;
+  if(!email||!password)return alert('Fill email and password');
+  try{
+    const {data,error}=await supabase.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    currentUser=data.user;
+    showSignedIn();
+    await loadFromCloud();
+  }catch(err){alert('Sign in error: '+err.message)}
+}
+
+async function doSignOut(){
+  await supabase.auth.signOut();
+  currentUser=null;
+  if(syncTimer)clearInterval(syncTimer);syncTimer=null;
+  document.getElementById('cloud-signed-out').style.display='block';
+  document.getElementById('cloud-signed-in').style.display='none';
+  document.getElementById('auto-sync-status').textContent='Inactive';
+  setCloudStatus('offline','Signed out');
+}
+
+function doSync(){syncToCloud()}
+function doDownloadSync(){
+  if(!currentUser)return;
+ syncToCloud().then(()=&gt;{
+    const blob=new Blob([JSON.stringify(APP,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pixelforge_cloud_sync.json';a.click();URL.revokeObjectURL(a.href);
+  });
+}
+
+function showSignedIn(){
+  document.getElementById('cloud-signed-out').style.display='none';
+  document.getElementById('cloud-signed-in').style.display='block';
+  document.getElementById('user-email').textContent=currentUser.email;
+  document.getElementById('user-avatar').textContent=currentUser.email?currentUser.email[0].toUpperCase():'?';
+  startAutoSync();
+}
+
+// Check session on load
+supabase.auth.getSession().then(({data:{session}})=&gt;{
+ if(session&amp;&amp;session.user){
+    currentUser=session.user;
+    showSignedIn();
+    loadFromCloud();
+  }
+});
+
+supabase.auth.onAuthStateChange((event,session)=&gt;{
+  if(event==='SIGNED_IN'&&session){
+    currentUser=session.user;showSignedIn();loadFromCloud();
+  }else if(event==='SIGNED_OUT'){
+    currentUser=null;
+    document.getElementById('cloud-signed-out').style.display='block';
+    document.getElementById('cloud-signed-in').style.display='none';
+    if(syncTimer)clearInterval(syncTimer);syncTimer=null;
+    document.getElementById('auto-sync-status').textContent='Inactive';
+    setCloudStatus('offline','Signed out');
+  }
+});
+
+// Init
+updateStats();renderAll();showPreview();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
