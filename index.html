@@ -3,10 +3,10 @@ html lang="en">
 head>
 meta charset="utf-8">
 meta name="viewport" content="width=device-width, initial-scale=1">
-title>PixelForge Digital — Command Centre/title>
+title>PixelForge Digital - Command Centre/title>
 script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">/script>
 style>
-:root{--bg:#090d1d;--bg2:#111832;--bg3:#162040;--border:#1e3058;--text:#c8d3ef;--text2:#8896b8;--accent:#4a7cff;--accent2:#f2f2f2;--success:#22c55e;--warn:#f59e0b;--danger:#ef4444}
+:root{--bg:#090d1d;--bg2:#111832;--bg3:#162040;--border:#1e3058;--text:#c8d3ef;--text2:#8896b8;--accent:#4a7cff;--accent2:#7b5cff;--success:#22c55e;--warn:#f59e0b;--danger:#ef4444;--card:#121c36}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:14px system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 a{color:var(--accent);text-decoration:none}
@@ -34,8 +34,6 @@ tr:hover td{background:var(--bg3)}
 .btn-sm{padding:4px 10px;font-size:12px;border-radius:6px}
 .btn-danger{border-color:var(--danger);color:var(--danger)}.btn-danger:hover{background:var(--danger);color:#fff}
 .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-weight:600}
-.loader{width:50px;height:50px;border:5px solid var(--bg3);border-top:5px solid var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:20px auto}
-@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 .dashboard-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
 .stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
 .stat-card .num{font-size:28px;font-weight:700;color:var(--accent)}
@@ -123,16 +121,12 @@ button type="submit" class="btn btn-primary">Save Settings/button>
 /div>
 script src="https://cdn.jsdelivr.net/npm/chart.js">/script>
 script>
-// Supabase Client Initialization
 const supabaseUrl = localStorage.getItem('supabaseUrl');
 const supabaseAnonKey = localStorage.getItem('supabaseAnonKey');
 let supabase;
-
 if (supabaseUrl && supabaseAnonKey) {
   supabase = createClient(supabaseUrl, supabaseAnonKey);
 }
-
-// Navigation
 document.querySelectorAll('.sidebar nav a').forEach(link => {
   link.addEventListener('click', (e) => {
     e.preventDefault();
@@ -146,8 +140,6 @@ document.querySelectorAll('.sidebar nav a').forEach(link => {
     if (page === 'dashboard') loadDashboardStats();
   });
 });
-
-// Dashboard stats
 async function loadDashboardStats() {
   if (!supabase) return;
   try {
@@ -164,8 +156,6 @@ async function loadDashboardStats() {
     console.error('Error loading dashboard stats:', error.message);
   }
 }
-
-// Projects
 async function loadProjects() {
   if (!supabase) return;
   try {
@@ -184,7 +174,6 @@ async function loadProjects() {
     console.error('Error loading projects:', error.message);
   }
 }
-
 async function addProject() {
   if (!supabase) return;
   const input = document.getElementById('new-project-name');
@@ -200,7 +189,6 @@ async function addProject() {
     console.error('Error adding project:', error.message);
   }
 }
-
 async function viewProjectTasks(projectId) {
   document.querySelectorAll('.sidebar nav a').forEach(l => l.classList.remove('active'));
   document.querySelector('[data-page="tasks"]').classList.add('active');
@@ -208,8 +196,6 @@ async function viewProjectTasks(projectId) {
   document.getElementById('page-tasks').classList.add('active');
   await loadTasks(projectId);
 }
-
-// Tasks
 async function loadTasks(projectFilter) {
   if (!supabase) return;
   try {
@@ -246,7 +232,6 @@ async function loadTasks(projectFilter) {
     console.error('Error loading tasks:', error.message);
   }
 }
-
 async function addTask() {
   if (!supabase) return;
   const nameInput = document.getElementById('new-task-name');
@@ -265,7 +250,6 @@ async function addTask() {
     console.error('Error adding task:', error.message);
   }
 }
-
 async function toggleTaskComplete(taskId, currentStatus) {
   if (!supabase) return;
   try {
@@ -277,7 +261,6 @@ async function toggleTaskComplete(taskId, currentStatus) {
     console.error('Error toggling task:', error.message);
   }
 }
-
 async function deleteTask(taskId) {
   if (!supabase) return;
   try {
@@ -289,8 +272,6 @@ async function deleteTask(taskId) {
     console.error('Error deleting task:', error.message);
   }
 }
-
-// Charts
 async function loadCharts() {
   if (!supabase) return;
   try {
@@ -329,8 +310,6 @@ async function loadCharts() {
     console.error('Error loading charts:', error.message);
   }
 }
-
-// Settings
 document.getElementById('settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const url = document.getElementById('api-key').value.trim();
@@ -339,15 +318,12 @@ document.getElementById('settings-form').addEventListener('submit', async (e) =>
   localStorage.setItem('supabaseUrl', key);
   localStorage.setItem('supabaseAnonKey', url);
   supabase = createClient(key, url);
-  // Hide settings page, show dashboard
   document.querySelectorAll('.sidebar nav a').forEach(l => l.classList.remove('active'));
   document.querySelector('[data-page="dashboard"]').classList.add('active');
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-dashboard').classList.add('active');
   await loadDashboardStats();
 });
-
-// Initial render
 if (supabase) {
   loadDashboardStats();
 }
