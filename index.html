@@ -1,332 +1,168 @@
-doctype html>
-html lang="en">
-head>
-meta charset="utf-8">
-meta name="viewport" content="width=device-width, initial-scale=1">
-title>PixelForge Digital - Command Centre/title>
-script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">/script>
-style>
-:root{--bg:#090d1d;--bg2:#111832;--bg3:#162040;--border:#1e3058;--text:#c8d3ef;--text2:#8896b8;--accent:#4a7cff;--accent2:#7b5cff;--success:#22c55e;--warn:#f59e0b;--danger:#ef4444;--card:#121c36}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:14px system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-a{color:var(--accent);text-decoration:none}
-button{cursor:pointer;font:inherit}
-.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:16px 0;display:flex;flex-direction:column}
-.sidebar h2{padding:0 16px 16px;font-size:16px;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border);margin-bottom:8px}
-.sidebar nav a{display:flex;align-items:center;gap:10px;padding:10px 16px;color:var(--text);font-size:13px;transition:.15s}
-.sidebar nav a:hover,.sidebar nav a.active{background:var(--bg3);color:#fff}
-.sidebar nav a .icon{width:20px;text-align:center;flex-shrink:0}
-.main{padding:20px 28px;overflow-y:auto}
-.page{display:none}.page.active{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
-.card h3{font-size:15px;margin-bottom:12px;color:#fff}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
-.stat .num{font-size:28px;font-weight:700;color:var(--accent)}
-.stat .lbl{font-size:12px;color:var(--text2);margin-top:4px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;padding:10px 12px;border-bottom:2px solid var(--border);color:var(--text2);font-weight:600;font-size:12px;text-transform:uppercase}
-td{padding:10px 12px;border-bottom:1px solid var(--border)}
-tr:hover td{background:var(--bg3)}
-.btn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;transition:.15s}
-.btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn-sm{padding:4px 10px;font-size:12px;border-radius:6px}
-.btn-danger{border-color:var(--danger);color:var(--danger)}.btn-danger:hover{background:var(--danger);color:#fff}
-.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;font-weight:600}
-.dashboard-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
-.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
-.stat-card .num{font-size:28px;font-weight:700;color:var(--accent)}
-.stat-card .lbl{font-size:12px;color:var(--text2);margin-top:4px}
-@media(max-width:768px){.layout{grid-template-columns:1fr}.sidebar{border-right:none;border-bottom:1px solid var(--border)}}
-/style>
-/head>
-body>
-div class="layout">
-aside class="sidebar">
-h2>PixelForge Digital/h2>
-nav>
-a href="#" class="active" data-page="dashboard">
-span class="icon">🚀/span> Dashboard/a>
-a href="#" data-page="projects">
-span class="icon">📦/span> Projects/a>
-a href="#" data-page="tasks">
-span class="icon">✅/span> Tasks/a>
-a href="#" data-page="settings">
-span class="icon">⚙️/span> Settings/a>
-/nav>
-/aside>
-main class="main">
-div class="page active" id="page-dashboard">
-h1 style="color:var(--accent);margin-bottom:28px">Dashboard/h1>
-div class="dashboard-stats">
-div class="stat-card">
-div class="num" id="total-projects">0/div>
-div class="lbl">Total Projects/div>
-/div>
-div class="stat-card">
-div class="num" id="total-tasks">0/div>
-div class="lbl">Total Tasks/div>
-/div>
-div class="stat-card">
-div class="num" id="tasks-completed">0/div>
-div class="lbl">Tasks Completed/div>
-/div>
-div class="stat-card">
-div class="num" id="active-projects">0/div>
-div class="lbl">Active Projects/div>
-/div>
-/div>
-div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px">
-h3 style="color:var(--text2);margin-bottom:16px">Project Distribution/h3>
-canvas id="project-distribution-chart" height="250">/canvas>
-/div>
-div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px">
-h3 style="color:var(--text2);margin-bottom:16px">Task Status/h3>
-canvas id="task-status-chart" height="250">/canvas>
-/div>
-/div>
-/div>
-div class="page" id="page-projects">
-h1 style="color:var(--accent);margin-bottom:28px">Projects/h1>
-div style="margin-bottom:20px">
-input type="text" id="new-project-name" placeholder="Project Name" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:6px;font-size:14px;margin-right:10px">
-button onclick="addProject()" class="btn btn-primary">Add Project/button>
-/div>
-div id="projects-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">/div>
-/div>
-div class="page" id="page-tasks">
-h1 style="color:var(--accent);margin-bottom:28px">Tasks/h1>
-div style="margin-bottom:20px;display:flex;gap:10px">
-input type="text" id="new-task-name" placeholder="Task Name" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:8px 16px;border-radius:6px;font-size:14px">
-select id="new-task-project" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:6px;font-size:14px">
-option value="">Select Project/option>
-/select>
-button onclick="addTask()" class="btn btn-primary">Add Task/button>
-/div>
-div id="tasks-list" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden">/div>
-/div>
-div class="page" id="page-settings">
-h1 style="color:var(--accent);margin-bottom:28px">Settings/h1>
-form id="settings-form" style="max-width:600px">
-label style="display:block;color:var(--text);margin-bottom:8px;font-weight:bold">Supabase API Key (anon key)/label>
-input type="text" id="api-key" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;margin-bottom:16px;background:var(--bg2);color:var(--text)">
-label style="display:block;color:var(--text);margin-bottom:8px;font-weight:bold">Supabase Database URL (project URL)/label>
-input type="text" id="db-url" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;margin-bottom:16px;background:var(--bg2);color:var(--text)">
-button type="submit" class="btn btn-primary">Save Settings/button>
-/form>
-/div>
-/main>
-/div>
-script src="https://cdn.jsdelivr.net/npm/chart.js">/script>
-script>
-const supabaseUrl = localStorage.getItem('supabaseUrl');
-const supabaseAnonKey = localStorage.getItem('supabaseAnonKey');
-let supabase;
-if (supabaseUrl && supabaseAnonKey) {
-  supabase = createClient(supabaseUrl, supabaseAnonKey);
-}
-document.querySelectorAll('.sidebar nav a').forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.querySelectorAll('.sidebar nav a').forEach(l => l.classList.remove('active'));
-    link.classList.add('active');
-    const page = link.getAttribute('data-page');
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + page).classList.add('active');
-    if (page === 'tasks') loadTasks();
-    if (page === 'projects') loadProjects();
-    if (page === 'dashboard') loadDashboardStats();
-  });
-});
-async function loadDashboardStats() {
-  if (!supabase) return;
-  try {
-    const { count: totalProjects } = await supabase.from('projects').select('*', { count: 'exact', head: true });
-    const { count: totalTasks } = await supabase.from('tasks').select('*', { count: 'exact', head: true });
-    const { count: tasksCompleted } = await supabase.from('tasks').select('*', { count: 'exact', head: true }).eq('completed', true);
-    const { count: activeProjects } = await supabase.from('projects').select('id', { count: 'exact' });
-    document.getElementById('total-projects').textContent = totalProjects || 0;
-    document.getElementById('total-tasks').textContent = totalTasks || 0;
-    document.getElementById('tasks-completed').textContent = tasksCompleted || 0;
-    document.getElementById('active-projects').textContent = activeProjects || 0;
-    loadCharts();
-  } catch (error) {
-    console.error('Error loading dashboard stats:', error.message);
-  }
-}
-async function loadProjects() {
-  if (!supabase) return;
-  try {
-    const { data: projects, error } = await supabase.from('projects').select('*');
-    if (error) throw error;
-    const container = document.getElementById('projects-list');
-    container.innerHTML = '';
-    if (!projects) return;
-    projects.forEach(project => {
-      const card = document.createElement('div');
-      card.style.cssText = 'background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px';
-      card.innerHTML = 'h3 style="color:var(--accent);margin-bottom:10px">' + project.name + '/h3 p style="color:var(--text2);margin-bottom:16px">ID: ' + project.id + '/p a href="#" onclick="viewProjectTasks(' + project.id + ')" style="color:var(--accent);font-weight:bold">View Tasks/a>';
-      container.appendChild(card);
-    });
-  } catch (error) {
-    console.error('Error loading projects:', error.message);
-  }
-}
-async function addProject() {
-  if (!supabase) return;
-  const input = document.getElementById('new-project-name');
-  const name = input.value.trim();
-  if (!name) return;
-  try {
-    const { error } = await supabase.from('projects').insert([{ name }]);
-    if (error) throw error;
-    input.value = '';
-    loadProjects();
-    loadDashboardStats();
-  } catch (error) {
-    console.error('Error adding project:', error.message);
-  }
-}
-async function viewProjectTasks(projectId) {
-  document.querySelectorAll('.sidebar nav a').forEach(l => l.classList.remove('active'));
-  document.querySelector('[data-page="tasks"]').classList.add('active');
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-tasks').classList.add('active');
-  await loadTasks(projectId);
-}
-async function loadTasks(projectFilter) {
-  if (!supabase) return;
-  try {
-    const { data: projects } = await supabase.from('projects').select('id, name');
-    const dropdown = document.getElementById('new-task-project');
-    dropdown.innerHTML = 'option value="">Select Project/option>';
-    if (projects) {
-      projects.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = p.name;
-        dropdown.appendChild(opt);
-      });
-    }
-    let query = supabase.from('tasks').select('*');
-    if (projectFilter) query = query.eq('project_id', projectFilter);
-    const { data: tasks, error } = await query;
-    if (error) throw error;
-    const container = document.getElementById('tasks-list');
-    container.innerHTML = '';
-    if (!tasks) return;
-    tasks.forEach(task => {
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border)';
-      row.className = task.completed ? 'completed' : '';
-      row.innerHTML = 'span>' + task.name + '/span div class="actions">' +
-        (task.completed ? 'a href="#" onclick="toggleTaskComplete(' + task.id + ')" style="color:var(--text2);margin-right:10px">Undo/a> ' : 'a href="#" onclick="toggleTaskComplete(' + task.id + ')" style="color:var(--accent);margin-right:10px">Complete/a> ') +
-        'a href="#" onclick="deleteTask(' + task.id + ')" style="color:var(--danger);margin-right:10px">Delete/a> ' +
-        (task.project_id ? 'span style="color:var(--text2);font-size:12px">Project ID: ' + task.project_id + '/span' : '') +
-        '/div>';
-      container.appendChild(row);
-    });
-  } catch (error) {
-    console.error('Error loading tasks:', error.message);
-  }
-}
-async function addTask() {
-  if (!supabase) return;
-  const nameInput = document.getElementById('new-task-name');
-  const projectSelect = document.getElementById('new-task-project');
-  const name = nameInput.value.trim();
-  const project_id = projectSelect.value;
-  if (!name || !project_id) return;
-  try {
-    const { error } = await supabase.from('tasks').insert([{ name, project_id }]);
-    if (error) throw error;
-    nameInput.value = '';
-    projectSelect.value = '';
-    loadTasks();
-    loadDashboardStats();
-  } catch (error) {
-    console.error('Error adding task:', error.message);
-  }
-}
-async function toggleTaskComplete(taskId, currentStatus) {
-  if (!supabase) return;
-  try {
-    const { error } = await supabase.from('tasks').update({ completed: !currentStatus }).eq('id', taskId);
-    if (error) throw error;
-    loadTasks();
-    loadDashboardStats();
-  } catch (error) {
-    console.error('Error toggling task:', error.message);
-  }
-}
-async function deleteTask(taskId) {
-  if (!supabase) return;
-  try {
-    const { error } = await supabase.from('tasks').delete().eq('id', taskId);
-    if (error) throw error;
-    loadTasks();
-    loadDashboardStats();
-  } catch (error) {
-    console.error('Error deleting task:', error.message);
-  }
-}
-async function loadCharts() {
-  if (!supabase) return;
-  try {
-    const { data: projects } = await supabase.from('projects').select('id, name');
-    const projectIds = (projects || []).map(p => p.id);
-    const taskCounts = {};
-    for (const pid of projectIds) {
-      const { count } = await supabase.from('tasks').select('*', { count: 'exact', head: true }).eq('project_id', pid);
-      taskCounts[pid] = count || 0;
-    }
-    const labels = (projects || []).map(p => p.name);
-    const values = (projects || []).map(p => taskCounts[p.id]);
-    const ctx1 = document.getElementById('project-distribution-chart').getContext('2d');
-    if (window._projectChart) window._projectChart.destroy();
-    window._projectChart = new Chart(ctx1, {
-      type: 'pie',
-      data: {
-        labels: labels,
-        datasets: [{ data: values, backgroundColor: ['rgba(75,192,192,0.7)','rgba(54,162,235,0.7)','rgba(255,206,86,0.7)','rgba(153,102,255,0.7)','rgba(255,159,64,0.7)','rgba(255,99,132,0.7)'] }]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
-    const { count: completed } = await supabase.from('tasks').select('*', { count: 'exact', head: true }).eq('completed', true);
-    const { count: pending } = await supabase.from('tasks').select('*', { count: 'exact', head: true }).eq('completed', false);
-    const ctx2 = document.getElementById('task-status-chart').getContext('2d');
-    if (window._taskChart) window._taskChart.destroy();
-    window._taskChart = new Chart(ctx2, {
-      type: 'doughnut',
-      data: {
-        labels: ['Completed', 'Pending'],
-        datasets: [{ data: [completed || 0, pending || 0], backgroundColor: ['rgba(75,192,192,0.7)','rgba(255,99,132,0.7)'] }]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
-  } catch (error) {
-    console.error('Error loading charts:', error.message);
-  }
-}
-document.getElementById('settings-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const url = document.getElementById('api-key').value.trim();
-  const key = document.getElementById('db-url').value.trim();
-  if (!url || !key) return;
-  localStorage.setItem('supabaseUrl', key);
-  localStorage.setItem('supabaseAnonKey', url);
-  supabase = createClient(key, url);
-  document.querySelectorAll('.sidebar nav a').forEach(l => l.classList.remove('active'));
-  document.querySelector('[data-page="dashboard"]').classList.add('active');
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-dashboard').classList.add('active');
-  await loadDashboardStats();
-});
-if (supabase) {
-  loadDashboardStats();
-}
-/script>
-/body>
-/html>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;PixelForge Digital&lt;/title&gt;
+    &lt;style&gt;
+        :root {
+            --bg: #090d1d;
+            --bg2: #111832;
+            --accent: #4a7cff;
+            --accent2: #7b5cff;
+            --text: #c8d3ef;
+            --text2: #8896b8;
+            --border: #1e3058;
+            --card: #121c36;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        header {
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+        }
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo { font-size: 22px; font-weight: 700; color: #fff; }
+        .logo span { color: var(--accent); }
+        nav a { margin-left: 24px; color: var(--text2); font-size: 14px; font-weight: 500; }
+        nav a:hover { color: #fff; text-decoration: none; }
+        .hero { padding: 80px 0; text-align: center; }
+        .hero h1 { font-size: 48px; font-weight: 800; color: #fff; margin-bottom: 16px; line-height: 1.15; }
+        .hero p { font-size: 18px; color: var(--text2); max-width: 600px; margin: 0 auto 32px; }
+        .btn { display: inline-block; padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+        .btn-primary:hover { opacity: 0.9; text-decoration: none; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-left: 12px; }
+        .btn-outline:hover { background: var(--bg2); }
+        .services { padding: 60px 0; }
+        .section-title { text-align: center; font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-4px); }
+        .card h3 { font-size: 18px; color: #fff; margin-bottom: 10px; }
+        .card p { font-size: 14px; color: var(--text2); }
+        .card .icon { font-size: 32px; margin-bottom: 14px; }
+        .stats { padding: 50px 0; background: var(--bg2); }
+        .stats .grid { text-align: center; }
+        .stat { padding: 20px; }
+        .stat .num { font-size: 36px; font-weight: 800; color: var(--accent); }
+        .stat .lbl { font-size: 13px; color: var(--text2); margin-top: 6px; }
+        .contact { padding: 60px 0; text-align: center; }
+        .contact p { color: var(--text2); margin-bottom: 24px; }
+        footer { padding: 24px 0; text-align: center; color: var(--text2); font-size: 13px; border-top: 1px solid var(--border); }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 32px; }
+            header .container { flex-direction: column; gap: 12px; }
+            nav a { margin: 0 10px; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;div class="container"&gt;
+            &lt;div class="logo"&gt;PixelForge &lt;span&gt;Digital&lt;/span&gt;&lt;/div&gt;
+            &lt;nav&gt;
+                &lt;a href="#services"&gt;Services&lt;/a&gt;
+                &lt;a href="#stats"&gt;About&lt;/a&gt;
+                &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+            &lt;/nav&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;section class="hero"&gt;
+            &lt;div class="container"&gt;
+                &lt;h1&gt;We Build Digital Experiences&lt;/h1&gt;
+                &lt;p&gt;PixelForge Digital is a creative agency specialising in web design, branding, and digital marketing for businesses of all sizes.&lt;/p&gt;
+                &lt;a href="#contact" class="btn btn-primary"&gt;Get In Touch&lt;/a&gt;
+                &lt;a href="#services" class="btn btn-outline"&gt;Our Services&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;section id="services" class="services"&gt;
+            &lt;div class="container"&gt;
+                &lt;h2 class="section-title"&gt;What We Do&lt;/h2&gt;
+                &lt;div class="grid"&gt;
+                    &lt;div class="card"&gt;
+                        &lt;div class="icon"&gt;🎨&lt;/div&gt;
+                        &lt;h3&gt;Web Design&lt;/h3&gt;
+                        &lt;p&gt;Beautiful, responsive websites crafted to engage your audience and drive results.&lt;/p&gt;
+                    &lt;/div&gt;
+                    &lt;div class="card"&gt;
+                        &lt;div class="icon"&gt;🚀&lt;/div&gt;
+                        &lt;h3&gt;Digital Marketing&lt;/h3&gt;
+                        &lt;p&gt;SEO, social media, and paid campaigns to grow your online presence effectively.&lt;/p&gt;
+                    &lt;/div&gt;
+                    &lt;div class="card"&gt;
+                        &lt;div class="icon"&gt;✏️&lt;/div&gt;
+                        &lt;h3&gt;Branding&lt;/h3&gt;
+                        &lt;p&gt;From logos to full brand identities that make your business stand out.&lt;/p&gt;
+                    &lt;/div&gt;
+                    &lt;div class="card"&gt;
+                        &lt;div class="icon"&gt;📱&lt;/div&gt;
+                        &lt;h3&gt;App Development&lt;/h3&gt;
+                        &lt;p&gt;Custom mobile and web applications built with modern technologies.&lt;/p&gt;
+                    &lt;/div&gt;
+                    &lt;div class="card"&gt;
+                        &lt;div class="icon"&gt;📊&lt;/div&gt;
+                        &lt;h3&gt;Analytics &amp;amp; Strategy&lt;/h3&gt;
+                        &lt;p&gt;Data-driven insights to help you make smarter business decisions.&lt;/p&gt;
+                    &lt;/div&gt;
+                    &lt;div class="card"&gt;
+                        &lt;div class="icon"&gt;🛡️&lt;/div&gt;
+                        &lt;h3&gt;Web Security&lt;/h3&gt;
+                        &lt;p&gt;Protect your digital assets with our comprehensive security audits and solutions.&lt;/p&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;section id="stats" class="stats"&gt;
+            &lt;div class="container"&gt;
+                &lt;h2 class="section-title"&gt;By The Numbers&lt;/h2&gt;
+                &lt;div class="grid"&gt;
+                    &lt;div class="stat"&gt;
+                        &lt;div class="num"&gt;150+&lt;/div&gt;
+                        &lt;div class="lbl"&gt;Projects Delivered&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="stat"&gt;
+                        &lt;div class="num"&gt;50+&lt;/div&gt;
+                        &lt;div class="lbl"&gt;Happy Clients&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="stat"&gt;
+                        &lt;div class="num"&gt;5&lt;/div&gt;
+                        &lt;div class="lbl"&gt;Years Experience&lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="stat"&gt;
+                        &lt;div class="num"&gt;24/7&lt;/div&gt;
+                        &lt;div class="lbl"&gt;Support Available&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;section id="contact" class="contact"&gt;
+            &lt;div class="container"&gt;
+                &lt;h2 class="section-title"&gt;Ready to Start?&lt;/h2&gt;
+                &lt;p&gt;Let's discuss your project and see how we can help your business grow.&lt;/p&gt;
+                &lt;a href="mailto:hello@pixelforge.digital" class="btn btn-primary"&gt;hello@pixelforge.digital&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;
+        &lt;div class="container"&gt;
+            &lt;p&gt;&amp;copy; 2026 PixelForge Digital. All rights reserved.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
