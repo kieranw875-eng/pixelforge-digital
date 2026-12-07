@@ -1,10 +1,10 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-    &lt;title&gt;PixelForge Digital&lt;/title&gt;
-    &lt;style&gt;
+!DOCTYPE html>
+html lang="en">
+head>
+    meta charset="utf-8">
+    meta name="viewport" content="width=device-width, initial-scale=1">
+    title>PixelForge Digital/title>
+    style>
         :root {
             --bg: #090d1d;
             --bg2: #111832;
@@ -36,133 +36,207 @@
             align-items: center;
             justify-content: space-between;
         }
-        .logo { font-size: 22px; font-weight: 700; color: #fff; }
-        .logo span { color: var(--accent); }
-        nav a { margin-left: 24px; color: var(--text2); font-size: 14px; font-weight: 500; }
-        nav a:hover { color: #fff; text-decoration: none; }
-        .hero { padding: 80px 0; text-align: center; }
-        .hero h1 { font-size: 48px; font-weight: 800; color: #fff; margin-bottom: 16px; line-height: 1.15; }
-        .hero p { font-size: 18px; color: var(--text2); max-width: 600px; margin: 0 auto 32px; }
-        .btn { display: inline-block; padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 600; border: none; cursor: pointer; text-decoration: none; }
-        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
-        .btn-primary:hover { opacity: 0.9; text-decoration: none; }
-        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-left: 12px; }
-        .btn-outline:hover { background: var(--bg2); }
-        .services { padding: 60px 0; }
-        .section-title { text-align: center; font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 40px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: transform 0.2s; }
-        .card:hover { transform: translateY(-4px); }
-        .card h3 { font-size: 18px; color: #fff; margin-bottom: 10px; }
-        .card p { font-size: 14px; color: var(--text2); }
-        .card .icon { font-size: 32px; margin-bottom: 14px; }
-        .stats { padding: 50px 0; background: var(--bg2); }
-        .stats .grid { text-align: center; }
-        .stat { padding: 20px; }
-        .stat .num { font-size: 36px; font-weight: 800; color: var(--accent); }
-        .stat .lbl { font-size: 13px; color: var(--text2); margin-top: 6px; }
-        .contact { padding: 60px 0; text-align: center; }
-        .contact p { color: var(--text2); margin-bottom: 24px; }
-        footer { padding: 24px 0; text-align: center; color: var(--text2); font-size: 13px; border-top: 1px solid var(--border); }
-        @media (max-width: 640px) {
-            .hero h1 { font-size: 32px; }
-            header .container { flex-direction: column; gap: 12px; }
-            nav a { margin: 0 10px; }
+        header h1 {
+            color: var(--accent);
+            font-size: 1.4rem;
         }
-    &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;header&gt;
-        &lt;div class="container"&gt;
-            &lt;div class="logo"&gt;PixelForge &lt;span&gt;Digital&lt;/span&gt;&lt;/div&gt;
-            &lt;nav&gt;
-                &lt;a href="#services"&gt;Services&lt;/a&gt;
-                &lt;a href="#stats"&gt;About&lt;/a&gt;
-                &lt;a href="#contact"&gt;Contact&lt;/a&gt;
-            &lt;/nav&gt;
-        &lt;/div&gt;
-    &lt;/header&gt;
-    &lt;main&gt;
-        &lt;section class="hero"&gt;
-            &lt;div class="container"&gt;
-                &lt;h1&gt;We Build Digital Experiences&lt;/h1&gt;
-                &lt;p&gt;PixelForge Digital is a creative agency specialising in web design, branding, and digital marketing for businesses of all sizes.&lt;/p&gt;
-                &lt;a href="#contact" class="btn btn-primary"&gt;Get In Touch&lt;/a&gt;
-                &lt;a href="#services" class="btn btn-outline"&gt;Our Services&lt;/a&gt;
-            &lt;/div&gt;
-        &lt;/section&gt;
-        &lt;section id="services" class="services"&gt;
-            &lt;div class="container"&gt;
-                &lt;h2 class="section-title"&gt;What We Do&lt;/h2&gt;
-                &lt;div class="grid"&gt;
-                    &lt;div class="card"&gt;
-                        &lt;div class="icon"&gt;🎨&lt;/div&gt;
-                        &lt;h3&gt;Web Design&lt;/h3&gt;
-                        &lt;p&gt;Beautiful, responsive websites crafted to engage your audience and drive results.&lt;/p&gt;
-                    &lt;/div&gt;
-                    &lt;div class="card"&gt;
-                        &lt;div class="icon"&gt;🚀&lt;/div&gt;
-                        &lt;h3&gt;Digital Marketing&lt;/h3&gt;
-                        &lt;p&gt;SEO, social media, and paid campaigns to grow your online presence effectively.&lt;/p&gt;
-                    &lt;/div&gt;
-                    &lt;div class="card"&gt;
-                        &lt;div class="icon"&gt;✏️&lt;/div&gt;
-                        &lt;h3&gt;Branding&lt;/h3&gt;
-                        &lt;p&gt;From logos to full brand identities that make your business stand out.&lt;/p&gt;
-                    &lt;/div&gt;
-                    &lt;div class="card"&gt;
-                        &lt;div class="icon"&gt;📱&lt;/div&gt;
-                        &lt;h3&gt;App Development&lt;/h3&gt;
-                        &lt;p&gt;Custom mobile and web applications built with modern technologies.&lt;/p&gt;
-                    &lt;/div&gt;
-                    &lt;div class="card"&gt;
-                        &lt;div class="icon"&gt;📊&lt;/div&gt;
-                        &lt;h3&gt;Analytics &amp;amp; Strategy&lt;/h3&gt;
-                        &lt;p&gt;Data-driven insights to help you make smarter business decisions.&lt;/p&gt;
-                    &lt;/div&gt;
-                    &lt;div class="card"&gt;
-                        &lt;div class="icon"&gt;🛡️&lt;/div&gt;
-                        &lt;h3&gt;Web Security&lt;/h3&gt;
-                        &lt;p&gt;Protect your digital assets with our comprehensive security audits and solutions.&lt;/p&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/section&gt;
-        &lt;section id="stats" class="stats"&gt;
-            &lt;div class="container"&gt;
-                &lt;h2 class="section-title"&gt;By The Numbers&lt;/h2&gt;
-                &lt;div class="grid"&gt;
-                    &lt;div class="stat"&gt;
-                        &lt;div class="num"&gt;150+&lt;/div&gt;
-                        &lt;div class="lbl"&gt;Projects Delivered&lt;/div&gt;
-                    &lt;/div&gt;
-                    &lt;div class="stat"&gt;
-                        &lt;div class="num"&gt;50+&lt;/div&gt;
-                        &lt;div class="lbl"&gt;Happy Clients&lt;/div&gt;
-                    &lt;/div&gt;
-                    &lt;div class="stat"&gt;
-                        &lt;div class="num"&gt;5&lt;/div&gt;
-                        &lt;div class="lbl"&gt;Years Experience&lt;/div&gt;
-                    &lt;/div&gt;
-                    &lt;div class="stat"&gt;
-                        &lt;div class="num"&gt;24/7&lt;/div&gt;
-                        &lt;div class="lbl"&gt;Support Available&lt;/div&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/section&gt;
-        &lt;section id="contact" class="contact"&gt;
-            &lt;div class="container"&gt;
-                &lt;h2 class="section-title"&gt;Ready to Start?&lt;/h2&gt;
-                &lt;p&gt;Let's discuss your project and see how we can help your business grow.&lt;/p&gt;
-                &lt;a href="mailto:hello@pixelforge.digital" class="btn btn-primary"&gt;hello@pixelforge.digital&lt;/a&gt;
-            &lt;/div&gt;
-        &lt;/section&gt;
-    &lt;/main&gt;
-    &lt;footer&gt;
-        &lt;div class="container"&gt;
-            &lt;p&gt;&amp;copy; 2026 PixelForge Digital. All rights reserved.&lt;/p&gt;
-        &lt;/div&gt;
-    &lt;/footer&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+        header nav a {
+            margin-left: 20px;
+            color: var(--text2);
+        }
+        header nav a:hover { color: var(--accent); }
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text2);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .cta-btn:hover {
+            background: var(--accent2);
+            text-decoration: none;
+        }
+        .services {
+            padding: 60px 20px;
+        }
+        .services h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(74, 124, 255, 0.15);
+        }
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        .card p {
+            color: var(--text2);
+            font-size: 0.95rem;
+        }
+        .contact {
+            background: var(--bg2);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .contact h2 {
+            margin-bottom: 16px;
+            font-size: 2rem;
+        }
+        .contact p {
+            color: var(--text2);
+            margin-bottom: 24px;
+        }
+        .contact form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .contact input, .contact textarea {
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--text);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .contact input:focus, .contact textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .contact textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .contact button {
+            padding: 14px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .contact button:hover {
+            background: var(--accent2);
+        }
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text2);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 600px) {
+            .hero h2 { font-size: 2rem; }
+            header .container { flex-direction: column; gap: 10px; }
+            header nav a { margin-left: 10px; margin-right: 10px; }
+        }
+    /style>
+/head>
+body>
+    header>
+        div class="container">
+            h1>PixelForge Digital/h1>
+            nav>
+                a href="#services">Services/a>
+                a href="#contact">Contact/a>
+            /nav>
+        /div>
+    /header>
+    section class="hero">
+        div class="container">
+            h2>Building Digital Experiences That Scale/h2>
+            p>We design, develop, and deploy modern websites and applications that drive results. PixelForge Digital turns your vision into pixel-perfect reality./p>
+            a href="#contact" class="cta-btn">Get Started/cta-btn>
+        /div>
+    /section>
+    section id="services" class="services">
+        div class="container">
+            h2>Our Services/h2>
+            div class="services-grid">
+                div class="card">
+                    h3>/h3>
+                    p>Custom Web Design and development for businesses of all sizes. Responsive, fast, and beautifully crafted./p>
+                /div>
+                div class="card">
+                    h3>Brand Strategy & Design/h3>
+                    p>We help you define and communicate your brand identity through cohesive visual systems and strategy./p>
+                /div>
+                div class="card">
+                    h3>E-Commerce Solutions/h3>
+                    p>End-to-end online store setup with secure payment processing, inventory management, and analytics./p>
+                /div>
+                div class="card">
+                    h3>SEO & Digital Marketing/h3>
+                    p>Boost your visibility with data-driven SEO strategies, content marketing, and targeted ad campaigns./p>
+                /div>
+                div class="card">
+                    h3>Cloud & DevOps/h3>
+                    p>Scalable hosting, CI/CD pipelines, and infrastructure management so you can focus on your business./p>
+                /div>
+                div class="card">
+                    h3>Mobile App Development/h3>
+                    p>Cross-platform mobile applications built with modern frameworks for iOS and Android./p>
+                /div>
+            /div>
+        /div>
+    /section>
+    section id="contact" class="contact">
+        div class="container">
+            h2>Get In Touch/h2>
+            p>Ready to start your project? We'd love to hear from you./p>
+            form action="#" method="post">
+                input type="text" name="name" placeholder="Your Name" required>
+                input type="email" name="email" placeholder="Your Email" required>
+                textarea name="message" placeholder="Your Message" required>/textarea>
+                button type="submit">Send Message/button>
+            /form>
+        /div>
+    /section>
+    footer>
+        p>© 2026 PixelForge Digital. All rights reserved./p>
+    /footer>
+/body>
+/html>
